@@ -103,7 +103,7 @@ export default function Home() {
 
       <section id="nosotros" className="philosophy wrap">
         <div className="emblem">
-          <img src="/img/emblema.png" alt="Emblema NÜVARA" width="346" height="346" />
+          <img src="/img/logo-completo.jpg" alt="NÜVARA by Florencia Beunza · Dermatología & estética" width="1280" height="640" />
           <p className="eyebrow">SALUD Y BELLEZA EN EQUILIBRIO</p>
         </div>
         <div>
