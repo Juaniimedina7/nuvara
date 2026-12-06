@@ -11,6 +11,7 @@
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'DM Sans', system-ui, sans-serif;
   --pad: max(104px, (100% - 1232px) / 2);
+  --ease: cubic-bezier(.22, .61, .36, 1);
 }
 
 * { box-sizing: border-box; }
@@ -81,7 +82,8 @@ section[id] { scroll-margin-top: 16px; }
 
 .specialties { padding-top: 88px; padding-bottom: 80px; }
 .specialties .grid3 { gap: 24px; }
-.specialty img { width: 100%; height: 230px; object-fit: cover; border-radius: 6px; margin-bottom: 20px; }
+.frame { overflow: hidden; border-radius: 6px; margin-bottom: 20px; }
+.frame img { width: 100%; height: 230px; object-fit: cover; }
 .specialty > * + * { margin-top: 12px; }
 .specialty p { max-width: 280px; }
 .specialty .link { display: inline-block; }
@@ -188,6 +190,63 @@ details p { margin-top: 16px; max-width: 440px; }
 .doctor > div { flex: 0 1 730px; }
 .doctor .eyebrow, .doctor .h2, .doctor .lead-narrow { margin-bottom: 18px; }
 .h2-doctor { font-size: 56px; line-height: 57px; max-width: 650px; }
+
+/* motion: everything below is skipped for users who ask for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  :root { interpolate-size: allow-keywords; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes unveil { from { opacity: 0; transform: scale(1.035); } }
+  @keyframes bump { 40% { transform: scale(1.06); } }
+
+  /* page load */
+  .nav { animation: rise .9s var(--ease) backwards; }
+  .hero-text > *, .shop-hero > div > * { animation: rise 1s var(--ease) backwards; }
+  .hero-text > :nth-child(2), .shop-hero > div > :nth-child(2) { animation-delay: .1s; }
+  .hero-text > :nth-child(3), .shop-hero > div > :nth-child(3) { animation-delay: .2s; }
+  .hero-text > :nth-child(4) { animation-delay: .3s; }
+  .hero-text > :nth-child(5) { animation-delay: .4s; }
+  .hero-img, .shop-hero-img { animation: unveil 1.6s var(--ease) backwards .15s; }
+
+  /* scroll reveal: hidden until App's observer adds .in; backwards fill keeps hover transforms working after */
+  .anim .reveal:not(.in), .anim .stagger:not(.in) > * { opacity: 0; }
+  .anim .reveal.in, .anim .stagger.in > * { animation: rise .9s var(--ease) backwards; }
+  .stagger.in > :nth-child(2) { animation-delay: .1s; }
+  .stagger.in > :nth-child(3) { animation-delay: .2s; }
+  .stagger.in > :nth-child(4) { animation-delay: .3s; }
+  .stagger.in > :nth-child(5) { animation-delay: .4s; }
+  .stagger.in > :nth-child(6) { animation-delay: .5s; }
+  .fade { animation: rise .6s var(--ease) backwards; }
+  .bump { animation: bump .45s var(--ease); }
+
+  /* hover & focus */
+  .btn { transition: filter .3s, transform .4s var(--ease), box-shadow .4s var(--ease), background .3s; }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -14px rgba(121, 83, 31, .6); }
+  .arrow, .link { display: inline-block; transition: transform .4s var(--ease); }
+  .btn:hover .arrow { transform: translate(3px, -3px); }
+  .link:hover { transform: translateX(3px); }
+
+  .menu a { position: relative; transition: color .3s; }
+  .menu a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--gold); transform: scaleX(0); transition: transform .45s var(--ease); }
+  .menu a:hover::after, .menu .active::after { transform: scaleX(1); }
+
+  .card { transition: transform .6s var(--ease), box-shadow .6s var(--ease), border-color .4s; }
+  .card:hover { transform: translateY(-4px); border-color: #c8ac82; box-shadow: 0 22px 44px -28px rgba(56, 47, 37, .45); }
+  .card > img, .frame img { transition: transform 1.4s var(--ease); }
+  .card:hover > img, .specialty:hover .frame img { transform: scale(1.045); }
+
+  .chip, .circle, .search, .sort select, .form input { transition: background .3s, color .3s, border-color .3s, box-shadow .3s; }
+  .circle:not(:disabled):hover { background: var(--gold-dark); border-color: var(--gold-dark); color: #fff; }
+  .form input:focus, .search:focus-within { box-shadow: 0 0 0 4px rgba(146, 101, 31, .12); }
+
+  /* faq: smooth height where ::details-content is supported, instant elsewhere */
+  details::details-content { block-size: 0; overflow: hidden; transition: block-size .45s var(--ease), content-visibility .45s allow-discrete; }
+  details[open]::details-content { block-size: auto; }
+  summary::after { transition: transform .45s var(--ease); }
+  details[open] summary::after { transform: rotate(180deg); }
+  summary { transition: color .3s; }
+  summary:hover { color: var(--gold); }
+}
 
 /* responsive */
 @media (max-width: 1180px) {

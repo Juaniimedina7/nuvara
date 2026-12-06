@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import Home from './Home.jsx'
 import Productos from './Productos.jsx'
 
@@ -12,6 +13,15 @@ const nav = [
 // ponytail: pathname switch + vercel.json rewrite; add react-router if pages grow past a handful
 export default function App() {
   const page = location.pathname.startsWith('/productos') ? 'productos' : 'inicio'
+
+  // Adds .in to .reveal/.stagger blocks the first time they scroll into view.
+  useEffect(() => {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) }
+    }), { threshold: 0.1, rootMargin: '0px 0px -40px 0px' })
+    document.querySelectorAll('.reveal, .stagger').forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [])
   return (
     <>
       <div className="announce">PRÓXIMAMENTE&nbsp;&nbsp;·&nbsp;&nbsp;Un nuevo espacio para tu piel y tu bienestar</div>

@@ -31,25 +31,25 @@ export default function Productos() {
       </section>
 
       <section className="catalog wrap">
-        <div className="section-head center">
+        <div className="section-head center reveal">
           <div>
             <h2 className="h2">Explorá el catálogo</h2>
             <p className="muted2 small-text">Catálogo de muestra · Imágenes y precios ilustrativos en ARS.</p>
           </div>
-          <span className="bag"><img src="/img/bolsa.svg" alt="" width="20" height="20" />Mi bolsa ({bag})</span>
+          <span key={bag} className={bag ? 'bag bump' : 'bag'}><img src="/img/bolsa.svg" alt="" width="20" height="20" />Mi bolsa ({bag})</span>
         </div>
 
-        <label className="search">
+        <label className="search reveal">
           <img src="/img/lupa.svg" alt="" width="20" height="20" />
           <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscá por nombre o tipo de producto" aria-label="Buscar productos" />
         </label>
-        <div className="chips">
+        <div className="chips reveal">
           {cats.map((c) => (
             <button key={c} className={c === cat ? 'chip active' : 'chip'} aria-pressed={c === cat} onClick={() => setCat(c)}>{c}</button>
           ))}
         </div>
 
-        <div className="section-head center">
+        <div className="section-head center reveal">
           <p className="count">{list.length} {list.length === 1 ? 'producto' : 'productos'}</p>
           <label className="sort">
             <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Ordenar">
@@ -59,9 +59,9 @@ export default function Productos() {
           </label>
         </div>
 
-        <div className="grid3 shop-grid">
+        <div className="grid3 shop-grid stagger">
           {list.map((p) => (
-            <ProductCard key={p.name} p={p}>
+            <ProductCard key={p.name + cat + q + sort} p={p}>
               <p className="card-size">{p.size}</p>
               <div className="card-buy">
                 <span className="card-price lg">{price(p.price)}</span>

@@ -46,8 +46,8 @@ export default function Home() {
       </section>
 
       <section className="essence wrap">
-        <p className="essence-quote">La salud de tu piel.<br />La confianza de sentirte vos.</p>
-        <ul className="values">
+        <p className="essence-quote reveal">La salud de tu piel.<br />La confianza de sentirte vos.</p>
+        <ul className="values stagger">
           {['Atención personalizada', 'Mirada integral', 'Belleza natural'].map((v, i) => (
             <li key={v}><span className="index">{pad(i + 1)}</span>{v}</li>
           ))}
@@ -55,17 +55,17 @@ export default function Home() {
       </section>
 
       <section id="especialidades" className="specialties wrap">
-        <div className="section-head">
+        <div className="section-head reveal">
           <div>
             <p className="eyebrow">UN CUIDADO INTEGRAL</p>
             <h2 className="h2">Cada piel es única.<br />Su cuidado también.</h2>
           </div>
           <p className="muted">Un enfoque que une salud y estética,<br />con una propuesta adaptada a vos.</p>
         </div>
-        <div className="grid3">
+        <div className="grid3 stagger">
           {specialties.map(([title, img, text], i) => (
             <article key={title} className="specialty">
-              <img src={`/img/${img}.jpg`} alt={title} loading="lazy" />
+              <div className="frame"><img src={`/img/${img}.jpg`} alt={title} loading="lazy" /></div>
               <span className="index">{pad(i + 1)}</span>
               <h3 className="h3">{title}</h3>
               <p className="muted small-text">{text}</p>
@@ -76,7 +76,7 @@ export default function Home() {
       </section>
 
       <section className="featured wrap">
-        <div className="section-head">
+        <div className="section-head reveal">
           <div>
             <p className="eyebrow eyebrow-dark">TIENDA NÜVARA</p>
             <h2 className="h2">Productos para tu rutina</h2>
@@ -84,14 +84,14 @@ export default function Home() {
           </div>
           <a className="btn btn-dark" href="/productos">Ver todos los productos <span className="arrow">↗</span></a>
         </div>
-        <div className="grid3">
+        <div className="grid3 stagger">
           {products.slice(page * PER_PAGE, (page + 1) * PER_PAGE).map((p) => (
             <ProductCard key={p.name} p={p}>
               <p className="card-price">{price(p.price)}</p>
             </ProductCard>
           ))}
         </div>
-        <div className="carousel-controls">
+        <div className="carousel-controls reveal">
           <p className="muted2 tiny">Selección de muestra · Precios ilustrativos en ARS.</p>
           <div className="pager">
             <span>{pad(page + 1)} / {pad(pages)}</span>
@@ -102,11 +102,11 @@ export default function Home() {
       </section>
 
       <section id="nosotros" className="philosophy wrap">
-        <div className="emblem">
+        <div className="emblem reveal">
           <img src="/img/logo-completo.jpg" alt="NÜVARA by Florencia Beunza · Dermatología & estética" width="1280" height="640" />
           <p className="eyebrow">SALUD Y BELLEZA EN EQUILIBRIO</p>
         </div>
-        <div>
+        <div className="reveal">
           <p className="eyebrow">EL UNIVERSO NÜVARA</p>
           <h2 className="h2 h2-lg">Un espacio para<br />cuidarte, de verdad.</h2>
           <p className="lead">NÜVARA nace de una idea simple: el cuidado de tu piel merece tiempo, escucha y una mirada personal.</p>
@@ -117,14 +117,14 @@ export default function Home() {
       </section>
 
       <section className="visit wrap">
-        <div className="section-head">
+        <div className="section-head reveal">
           <div>
             <p className="eyebrow">CERCA TUYO, DESDE EL PRINCIPIO</p>
             <h2 className="h2 h2-sm">El cuidado empieza por escucharte.</h2>
           </div>
           <p className="muted small-text">Un recorrido pensado para vos.</p>
         </div>
-        <ol className="grid3 steps">
+        <ol className="grid3 steps stagger">
           {steps.map(([title, text], i) => (
             <li key={title}>
               <span className="index">{pad(i + 1)}</span>
@@ -136,12 +136,12 @@ export default function Home() {
       </section>
 
       <section id="preguntas" className="faq wrap">
-        <div>
+        <div className="reveal">
           <p className="eyebrow">ESTAMOS PARA ORIENTARTE</p>
           <h2 className="h2">Antes de<br />encontrarnos.</h2>
           <p className="muted">Algunas respuestas para empezar<br />a conocernos con tranquilidad.</p>
         </div>
-        <div className="faq-list">
+        <div className="faq-list stagger">
           {faqs.map(([q, a], i) => (
             <details key={q} name="faq" open={i === 0}>
               <summary>{q}</summary>
@@ -152,17 +152,17 @@ export default function Home() {
       </section>
 
       <section id="contacto" className="contact wrap">
-        <div>
+        <div className="reveal">
           <p className="eyebrow">MUY PRONTO, MÁS CERCA TUYO</p>
           <h2 className="h2 h2-lg">Algo lindo<br />está por comenzar.</h2>
           <p className="muted">Enterate de la apertura y de todas las novedades de NÜVARA.<br />Dejanos tu contacto y acompañanos en este comienzo.</p>
         </div>
         {/* ponytail: no backend yet, the submit only confirms on screen; wire to an email/DB service before launch */}
-        <form className="form" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+        <form className="form reveal" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
           <label>Tu nombre<input name="nombre" required placeholder="¿Cómo te llamás?" autoComplete="name" /></label>
           <label>Tu email<input name="email" type="email" required placeholder="nombre@ejemplo.com" autoComplete="email" /></label>
           {sent
-            ? <p className="sent">¡Gracias! Te vamos a avisar de la apertura.</p>
+            ? <p className="sent fade">¡Gracias! Te vamos a avisar de la apertura.</p>
             : <button className="btn">Avisame de la apertura <span className="arrow">↗</span></button>}
           <p className="muted tiny">Usaremos tus datos solo para enviarte novedades del centro.</p>
         </form>
